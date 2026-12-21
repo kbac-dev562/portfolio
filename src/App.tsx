@@ -4,7 +4,6 @@ import { getProjectBySlug, type DemoSlug } from './config/site';
 import { AppHubDemo } from './demos/AppHubDemo';
 import { Conveyor360Demo } from './demos/Conveyor360Demo';
 import { MarketPulseDemo } from './demos/MarketPulseDemo';
-import { PultAgentDemo } from './demos/PultAgentDemo';
 import { ShifrChatDemo } from './demos/ShifrChatDemo';
 import { SmetaProDemo } from './demos/SmetaProDemo';
 import { TimePulseDemo } from './demos/TimePulseDemo';
@@ -28,8 +27,6 @@ function renderDemo(slug: DemoSlug, resetToken: number) {
       return <TimePulseDemo resetToken={resetToken} />;
     case 'shifrchat':
       return <ShifrChatDemo resetToken={resetToken} />;
-    case 'pultagent':
-      return <PultAgentDemo resetToken={resetToken} />;
   }
 }
 

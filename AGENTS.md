@@ -2,7 +2,7 @@
 
 ## Project
 - Owner: Vasily (разработка веб-приложений, перенос Excel/Google Таблиц в веб-сервисы, CRM/ERP и системная автоматизация).
-- Goal: Public portfolio showcase website with 8 fully anonymized, interactive browser-based demos for attracting development clients (deployable for free on Cloudflare Pages).
+- Goal: Public portfolio showcase website with 7 fully anonymized, interactive browser-based demos for attracting development clients (deployable for free on Cloudflare Pages).
 - Stack: Vite 6 + React 19 + TypeScript + Tailwind CSS 4 + Lucide React (`bun` runtime & `bun test`).
 
 ## Anonymization Rule (STRICT)
@@ -15,7 +15,6 @@
   5. АппХаб
   6. ТаймПульс
   7. ШифрЧат
-  8. ПультАгент
 - Automated anonymization test (`tests/anonymization.test.ts`) must pass before any commit or deploy.
 
 ## Theme Switching

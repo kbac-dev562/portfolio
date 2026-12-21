@@ -7,8 +7,7 @@ export type DemoSlug =
   | 'conveyor360'
   | 'apphub'
   | 'timepulse'
-  | 'shifrchat'
-  | 'pultagent';
+  | 'shifrchat';
 
 export interface ProjectMeta {
   slug: DemoSlug;
@@ -59,7 +58,7 @@ export const SITE_CONFIG: SiteConfig = {
 };
 
 export const CATEGORY_FILTERS: { id: 'all' | ProjectCategory; label: string }[] = [
-  { id: 'all', label: 'Все проекты (8)' },
+  { id: 'all', label: 'Все проекты (7)' },
   { id: 'crm', label: 'Бизнес, сметы и CRM' },
   { id: 'analytics', label: 'Таблицы, аналитика и мониторинг' },
   { id: 'platforms', label: 'Платформы и мобильные' },
@@ -109,7 +108,7 @@ export const PROJECTS: ProjectMeta[] = [
     category: 'analytics',
     categoryLabel: 'Таблицы → Веб',
     problem:
-      'Огромная Google-таблица по кабинетам WB и Ozon тормозила, формулы ломались, а владелец не видел с утра главный ответ: «идём ли мы в план и что горит».',
+      'Огромная Google-таблица по торговым площадкам тормозила, формулы ломались, а владелец не видел с утра главный ответ: «идём ли мы в план и что горит».',
     solution:
       'Реляционная база + быстрый управленческий экран: прогноз выполнения плана, маржинальность, темп вчера/неделя и сигналы по проблемным товарам.',
     highlights: [
@@ -117,7 +116,7 @@ export const PROJECTS: ProjectMeta[] = [
       'Сигналы: кончается, нет заказов, низкий выкуп',
       'Выгрузка любой выборки в Excel / CSV',
     ],
-    stack: ['React 19', 'TypeScript', 'PostgreSQL 18', 'API WB/Ozon', 'Telegram'],
+    stack: ['React 19', 'TypeScript', 'PostgreSQL 18', 'REST API', 'Telegram'],
     accentColor: '#7c3aed',
   },
   {
@@ -191,24 +190,6 @@ export const PROJECTS: ProjectMeta[] = [
     ],
     stack: ['React Native (Expo)', 'TypeScript', 'Bun', 'WebSocket', 'Signal Protocol'],
     accentColor: '#4f46e5',
-  },
-  {
-    slug: 'pultagent',
-    name: 'ПультАгент',
-    tagline: 'Удалённое управление ИИ-ассистентом на рабочем ПК с телефона',
-    category: 'platforms',
-    categoryLabel: 'Инфраструктура и ИИ',
-    problem:
-      'Необходимо запускать проверки и задавать вопросы по проектам на домашнем компьютере со смартфона без открытия портов в интернет.',
-    solution:
-      'Android-клиент + закрытый relay внутри VPN и обратный SSH-туннель: привязка по одноразовому коду, хранение токена в Keystore и режим только чтения.',
-    highlights: [
-      'Ноль открытых публичных портов на сервере',
-      'Одноразовая привязка по 6-значному коду',
-      'Контроль прав доступа по выбранному проекту',
-    ],
-    stack: ['Android', 'Node.js', 'VPN + SSH Tunnel', 'TLS Pinning'],
-    accentColor: '#db2777',
   },
 ];
 

@@ -186,7 +186,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 className="btn-primary inline-flex items-center gap-2 px-5 py-3 text-sm sm:text-base"
               >
                 <Play className="h-4 w-4 fill-current" />
-                Попробовать 8 живых демо
+                Попробовать 7 живых демо
               </a>
               <a
                 href="#contact"
@@ -201,7 +201,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           {/* Trust bar */}
           <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
             {[
-              { icon: Code2, value: '8 интерактивных демо', label: 'Можно покликать прямо сейчас' },
+              { icon: Code2, value: '7 интерактивных демо', label: 'Можно покликать прямо сейчас' },
               { icon: Database, value: 'Точность расчётов', label: 'Сверка формул и автотесты' },
               { icon: Server, value: 'Запуск под ключ', label: 'Сервер, HTTPS и ночные бэкапы' },
               { icon: Shield, value: 'Код у вас', label: 'Без привязки к платным конструкторам' },

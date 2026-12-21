@@ -9,7 +9,7 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 5180,
     watch: {
-      ignored: ['**/marketing/**'],
+      ignored: ['**/marketing/**', '**/public/real-screenshots/**'],
     },
   },
 });

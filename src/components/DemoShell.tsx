@@ -1,15 +1,18 @@
 import {
   ArrowLeft,
+  Camera,
   CheckCircle2,
   Compass,
   Cpu,
   Layers,
+  Maximize2,
   RotateCcw,
   ShieldCheck,
   TrendingUp,
+  X,
 } from 'lucide-react';
-import type { ReactNode } from 'react';
-import { PROJECTS, type DemoSlug } from '../config/site';
+import { useState, type ReactNode } from 'react';
+import { PROJECTS, type DemoSlug, type RealScreenshot } from '../config/site';
 import { ThemeToggle } from './ThemeToggle';
 
 interface DemoShellProps {
@@ -21,6 +24,7 @@ interface DemoShellProps {
 
 export function DemoShell({ activeSlug, onNavigate, onReset, children }: DemoShellProps) {
   const current = PROJECTS.find((p) => p.slug === activeSlug)!;
+  const [lightbox, setLightbox] = useState<RealScreenshot | null>(null);
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)]">
@@ -124,6 +128,100 @@ export function DemoShell({ activeSlug, onNavigate, onReset, children }: DemoShe
 
         {/* Interactive Demo App */}
         <div>{children}</div>
+
+        {/* Real Production Screenshots Gallery (anonymized) */}
+        {current.realScreenshots && current.realScreenshots.length > 0 && (
+          <section
+            aria-label="Скриншоты реальной боевой системы"
+            className="card-surface rounded-3xl overflow-hidden"
+          >
+            <div className="border-b border-[var(--border)] bg-[var(--surface-subtle)]/70 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-text)]">
+                  <Camera className="h-4 w-4" />
+                </span>
+                <div>
+                  <h2 className="text-base sm:text-lg font-bold text-[var(--text)]">
+                    Скриншоты реального приложения
+                  </h2>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    Нажмите на любой снимок, чтобы открыть на весь экран · названия и клиентские данные обезличены
+                  </p>
+                </div>
+              </div>
+              <span className="rounded-full bg-[var(--success-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--success)]">
+                Реальный интерфейс · {current.realScreenshots.length} шт.
+              </span>
+            </div>
+
+            <div
+              className={`grid gap-4 p-6 ${
+                current.realScreenshots.length === 1
+                  ? 'grid-cols-1 max-w-4xl mx-auto'
+                  : current.realScreenshots.length === 2
+                    ? 'sm:grid-cols-2'
+                    : 'sm:grid-cols-2 lg:grid-cols-3'
+              }`}
+            >
+              {current.realScreenshots.map((shot) => (
+                <button
+                  key={shot.src}
+                  type="button"
+                  onClick={() => setLightbox(shot)}
+                  className="group overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg)] text-left cursor-pointer transition-all hover:border-[var(--accent)] hover:shadow-md"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[var(--surface-subtle)]">
+                    <img
+                      src={shot.src}
+                      alt={shot.caption}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-lg bg-slate-950/75 px-2 py-1 text-[10px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100">
+                      <Maximize2 className="h-3 w-3" />
+                      Увеличить
+                    </span>
+                  </div>
+                  <div className="px-3.5 py-2.5 text-xs font-medium text-[var(--text-muted)] group-hover:text-[var(--text)]">
+                    {shot.caption}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Lightbox modal */}
+        {lightbox && (
+          <div
+            onClick={() => setLightbox(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-xs p-4 sm:p-6"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative flex max-h-[92vh] max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-slate-950 shadow-2xl"
+            >
+              <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 text-white">
+                <span className="text-xs sm:text-sm font-semibold truncate">{lightbox.caption}</span>
+                <button
+                  type="button"
+                  onClick={() => setLightbox(null)}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer shrink-0"
+                  aria-label="Закрыть"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="overflow-auto p-2">
+                <img
+                  src={lightbox.src}
+                  alt={lightbox.caption}
+                  className="max-h-[80vh] w-auto mx-auto rounded-lg"
+                />
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Full Production Capabilities Card ("Что есть в полной боевой версии") */}
         <section

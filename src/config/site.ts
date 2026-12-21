@@ -15,6 +15,11 @@ export interface ProductionProfile {
   businessValue: string[];
 }
 
+export interface RealScreenshot {
+  src: string;
+  caption: string;
+}
+
 export interface ProjectMeta {
   slug: DemoSlug;
   name: string;
@@ -28,6 +33,7 @@ export interface ProjectMeta {
   accentColor: string;
   demoGuide: [string, string, string];
   production: ProductionProfile;
+  realScreenshots?: RealScreenshot[];
 }
 
 export interface SiteContacts {
@@ -144,6 +150,12 @@ export const PROJECTS: ProjectMeta[] = [
         'Прораб видит объёмы работ, но не видит маржу и закупочные цены компании',
       ],
     },
+    realScreenshots: [
+      {
+        src: '/real-screenshots/smetapro-real.png',
+        caption: 'Реальный рабочий интерфейс сметного веб-сервиса (бренд и контакты обезличены)',
+      },
+    ],
   },
   {
     slug: 'verbena',
@@ -190,6 +202,28 @@ export const PROJECTS: ProjectMeta[] = [
         'Полная защита клиентской базы — мастера видят только свои записи и не имеют доступа к кассе',
       ],
     },
+    realScreenshots: [
+      {
+        src: '/real-screenshots/verbena-real-site.png',
+        caption: 'Реальный сайт салона красоты (шаблон под любой бренд)',
+      },
+      {
+        src: '/real-screenshots/verbena-real-booking.png',
+        caption: 'Реальный экран онлайн-записи клиентов',
+      },
+      {
+        src: '/real-screenshots/verbena-real-admin.png',
+        caption: 'Реальная админка владельца (16 разделов CRM)',
+      },
+      {
+        src: '/real-screenshots/master-real-booking.png',
+        caption: 'Компактная версия для частного мастера — запись',
+      },
+      {
+        src: '/real-screenshots/master-real-admin.png',
+        caption: 'Личный кабинет частного мастера (PIN-доступ, расписание, портфолио)',
+      },
+    ],
   },
   {
     slug: 'marketpulse',
@@ -233,6 +267,12 @@ export const PROJECTS: ProjectMeta[] = [
         'Убирает часы ручного копирования отчётов и поломки формул в таблицах',
       ],
     },
+    realScreenshots: [
+      {
+        src: '/real-screenshots/marketpulse-real.png',
+        caption: 'Реальный управленческий веб-дашборд (названия и цифры обезличены)',
+      },
+    ],
   },
   {
     slug: 'conveyor360',
@@ -274,6 +314,12 @@ export const PROJECTS: ProjectMeta[] = [
         'Помогает новым разработчикам мгновенно понять архитектуру всего проекта',
       ],
     },
+    realScreenshots: [
+      {
+        src: '/real-screenshots/conveyor360-real.png',
+        caption: 'Реальный пульт диагностики и интерактивная карта потоков данных (данные обезличены)',
+      },
+    ],
   },
   {
     slug: 'apphub',
@@ -317,6 +363,12 @@ export const PROJECTS: ProjectMeta[] = [
         'Готовая основа для продажи собственного софта и корпоративного распространения ПО',
       ],
     },
+    realScreenshots: [
+      {
+        src: '/real-screenshots/apphub-real-catalog.png',
+        caption: 'Реальный интерфейс собственного магазина приложений (бренд обезличен)',
+      },
+    ],
   },
   {
     slug: 'timepulse',

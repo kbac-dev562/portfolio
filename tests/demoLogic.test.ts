@@ -7,9 +7,13 @@ import {
   computeFailureWave,
   computeForecast,
   deterministicHexHash,
+  evaluatePasswordStrength,
   formatSafetyCode60,
   generateCertificateCode,
+  generateSecurePassphrase,
+  generateSecurePassword,
   simulateCipherPayload,
+  simulateVaultEnvelope,
   type PipelineNode,
   type SalonAppointment,
   type SmetaItem,
@@ -145,5 +149,39 @@ describe('AppHub & ShifrChat helpers', () => {
 
     const certCode = generateCertificateCode('Анна Петрова');
     expect(certCode).toMatch(/^[A-Z2-9]{4}-[A-Z2-9]{4}$/);
+  });
+});
+
+describe('KlyuchSeif password generator, strength, and AEAD envelope', () => {
+  test('generates character passwords of requested length without ambiguous chars', () => {
+    const pwd = generateSecurePassword({
+      length: 20,
+      uppercase: true,
+      lowercase: true,
+      digits: true,
+      symbols: true,
+      excludeAmbiguous: true,
+    });
+    expect(pwd.length).toBe(20);
+    expect(pwd).not.toMatch(/[0O1lI]/);
+    const strength = evaluatePasswordStrength(pwd);
+    expect(strength.entropyBits).toBeGreaterThanOrEqual(95);
+    expect(strength.level).toBe('veryStrong');
+  });
+
+  test('generates passphrases and zero-knowledge AEAD envelope without leaking secret', () => {
+    const phrase = generateSecurePassphrase({
+      wordCount: 5,
+      separator: '-',
+      capitalize: true,
+      includeNumber: true,
+    });
+    expect(phrase.split('-').length).toBe(5);
+    expect(phrase).toMatch(/\d{2}/);
+
+    const envelope = simulateVaultEnvelope('8a4f-10c2', 'VPS', 'MyTopSecretPass99!');
+    expect(envelope).toContain('AEAD::XChaCha20-Poly1305');
+    expect(envelope).toContain('aad:   uuid:8a4f-10c2');
+    expect(envelope).not.toContain('MyTopSecretPass99!');
   });
 });

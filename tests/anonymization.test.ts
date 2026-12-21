@@ -13,6 +13,7 @@ const FORBIDDEN_PATTERNS: { label: string; regex: RegExp }[] = [
   { label: 'claude-remote real name', regex: /claude-remote|amneziavpn/i },
   { label: 'Client real names', regex: /илья|даша|abdulwaheedaziz/i },
   { label: 'Real marketplace brands (WB/Ozon)', regex: /wildberries|\bozon\b|\bwb\b/i },
+  { label: 'Password manager real brand (VaultPass)', regex: /vault[\s_-]?pass|\.vpass/i },
 ];
 
 function collectFiles(dir: string): string[] {

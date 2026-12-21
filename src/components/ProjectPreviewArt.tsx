@@ -1,7 +1,7 @@
 import type { DemoSlug } from '../config/site';
 
 /**
- * Bespoke branded mini-UI preview for each of the 7 showcase cards,
+ * Bespoke branded mini-UI preview for each of the 8 showcase cards,
  * mirroring the individual visual identity of each interactive demo.
  */
 export function ProjectPreviewArt({ slug }: { slug: DemoSlug }) {
@@ -235,6 +235,31 @@ export function ProjectPreviewArt({ slug }: { slug: DemoSlug }) {
           </div>
           <div className="text-[10px] text-emerald-300 font-semibold">
             60-значный код безопасности · без номера телефона
+          </div>
+        </div>
+      );
+
+    case 'klyuchseif':
+      return (
+        <div className="flex h-full flex-col justify-between bg-gradient-to-br from-[#0b0f19] via-[#132042] to-[#0d1426] p-4 text-[11px] text-white">
+          <div className="flex items-center justify-between">
+            <span className="font-bold text-[#93b4ff]">КлючСейф · Zero-Knowledge</span>
+            <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+              XChaCha20 · РФ Облако
+            </span>
+          </div>
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5">
+              <span className="font-semibold text-slate-100">Панель VPS-сервера</span>
+              <span className="font-mono-code text-[10px] text-emerald-300">125 бит · ••••••••</span>
+            </div>
+            <div className="flex items-center justify-between rounded-lg border border-[#4f7cff]/30 bg-[#4f7cff]/15 px-2.5 py-1.5 text-[10px]">
+              <span className="text-[#c7d9ff]">Яндекс Диск / S3 / QR · Расширение</span>
+              <span className="font-mono-code font-bold text-emerald-300">HMAC OK</span>
+            </div>
+          </div>
+          <div className="font-mono-code text-[10px] text-slate-300 truncate">
+            Argon2id (19 MiB) · Windows + Android + Chrome MV3
           </div>
         </div>
       );

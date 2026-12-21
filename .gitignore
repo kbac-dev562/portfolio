@@ -13,3 +13,6 @@ Thumbs.db
 .wrangler
 .dev.vars*
 !.dev.vars.example
+
+# personal profile portraits (keep local only)
+marketing/profile/

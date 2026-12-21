@@ -3,6 +3,7 @@ import { DemoShell } from './components/DemoShell';
 import { getProjectBySlug, type DemoSlug } from './config/site';
 import { AppHubDemo } from './demos/AppHubDemo';
 import { Conveyor360Demo } from './demos/Conveyor360Demo';
+import { KlyuchSeifDemo } from './demos/KlyuchSeifDemo';
 import { MarketPulseDemo } from './demos/MarketPulseDemo';
 import { ShifrChatDemo } from './demos/ShifrChatDemo';
 import { SmetaProDemo } from './demos/SmetaProDemo';
@@ -27,6 +28,8 @@ function renderDemo(slug: DemoSlug, resetToken: number) {
       return <TimePulseDemo resetToken={resetToken} />;
     case 'shifrchat':
       return <ShifrChatDemo resetToken={resetToken} />;
+    case 'klyuchseif':
+      return <KlyuchSeifDemo resetToken={resetToken} />;
   }
 }
 

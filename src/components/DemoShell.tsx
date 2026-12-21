@@ -69,7 +69,7 @@ export function DemoShell({ activeSlug, onNavigate, onReset, children }: DemoShe
             </div>
           </div>
 
-          {/* Quick switcher across all 7 demos */}
+          {/* Quick switcher across all 8 demos */}
           <nav
             aria-label="Переключение между демо"
             className="flex items-center gap-1.5 overflow-x-auto pb-2.5 pt-0.5 no-scrollbar"

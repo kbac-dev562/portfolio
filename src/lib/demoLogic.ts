@@ -209,6 +209,130 @@ export function formatSafetyCode60(seed: string): string {
   return digits.match(/.{1,5}/g)?.join(' ') ?? digits;
 }
 
+export interface PasswordGenOptions {
+  length: number;
+  uppercase: boolean;
+  lowercase: boolean;
+  digits: boolean;
+  symbols: boolean;
+  excludeAmbiguous: boolean;
+}
+
+export interface PassphraseGenOptions {
+  wordCount: number;
+  separator: '-' | '_' | '.' | ' ';
+  capitalize: boolean;
+  includeNumber: boolean;
+}
+
+export interface PasswordStrengthResult {
+  entropyBits: number;
+  score: number;
+  level: 'weak' | 'fair' | 'strong' | 'veryStrong';
+  label: string;
+}
+
+const PASSPHRASE_WORDS = [
+  'amber', 'cedar', 'coral', 'delta', 'ember', 'fjord', 'frost', 'grove',
+  'haven', 'ivory', 'lunar', 'maple', 'north', 'olive', 'orbit', 'pearl',
+  'prism', 'quartz', 'river', 'sable', 'solar', 'spark', 'stone', 'storm',
+  'tempo', 'timber', 'vapor', 'velvet', 'verge', 'zenith', 'breeze', 'cobalt',
+];
+
+function secureRandomInt(maxExclusive: number): number {
+  if (maxExclusive <= 1) return 0;
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    const arr = new Uint32Array(1);
+    crypto.getRandomValues(arr);
+    return arr[0] % maxExclusive;
+  }
+  return Math.floor(Math.random() * maxExclusive);
+}
+
+export function generateSecurePassword(options: PasswordGenOptions): string {
+  const upper = options.excludeAmbiguous
+    ? 'ABCDEFGHJKLMNPQRSTUVWXYZ'
+    : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const lower = options.excludeAmbiguous
+    ? 'abcdefghijkmnopqrstuvwxyz'
+    : 'abcdefghijklmnopqrstuvwxyz';
+  const digits = options.excludeAmbiguous ? '23456789' : '0123456789';
+  const symbols = '!@#$%^&*()-_=+[]{}?';
+
+  const groups: string[] = [];
+  if (options.uppercase) groups.push(upper);
+  if (options.lowercase) groups.push(lower);
+  if (options.digits) groups.push(digits);
+  if (options.symbols) groups.push(symbols);
+  if (groups.length === 0) groups.push(lower);
+
+  const len = Math.min(Math.max(Math.round(options.length), 8), 40);
+  const allChars = groups.join('');
+  const chars: string[] = [];
+
+  for (const group of groups) {
+    if (chars.length < len) {
+      chars.push(group[secureRandomInt(group.length)]);
+    }
+  }
+  while (chars.length < len) {
+    chars.push(allChars[secureRandomInt(allChars.length)]);
+  }
+
+  for (let i = chars.length - 1; i > 0; i--) {
+    const j = secureRandomInt(i + 1);
+    [chars[i], chars[j]] = [chars[j], chars[i]];
+  }
+  return chars.join('');
+}
+
+export function generateSecurePassphrase(options: PassphraseGenOptions): string {
+  const count = Math.min(Math.max(Math.round(options.wordCount), 3), 8);
+  const words: string[] = [];
+  for (let i = 0; i < count; i++) {
+    const raw = PASSPHRASE_WORDS[secureRandomInt(PASSPHRASE_WORDS.length)];
+    words.push(options.capitalize ? raw[0].toUpperCase() + raw.slice(1) : raw);
+  }
+  if (options.includeNumber) {
+    const idx = secureRandomInt(words.length);
+    words[idx] = `${words[idx]}${10 + secureRandomInt(90)}`;
+  }
+  return words.join(options.separator);
+}
+
+export function evaluatePasswordStrength(password: string): PasswordStrengthResult {
+  if (!password) {
+    return { entropyBits: 0, score: 0, level: 'weak', label: 'Пустой пароль' };
+  }
+  let pool = 0;
+  if (/[a-z]/.test(password)) pool += 26;
+  if (/[A-Z]/.test(password)) pool += 26;
+  if (/[0-9]/.test(password)) pool += 10;
+  if (/[^a-zA-Z0-9]/.test(password)) pool += 32;
+  if (pool === 0) pool = 26;
+
+  const entropyBits = Math.round(password.length * Math.log2(pool));
+  const score = Math.min(entropyBits / 110, 1);
+
+  if (entropyBits < 45) {
+    return { entropyBits, score, level: 'weak', label: 'Слабый' };
+  }
+  if (entropyBits < 68) {
+    return { entropyBits, score, level: 'fair', label: 'Средний' };
+  }
+  if (entropyBits < 95) {
+    return { entropyBits, score, level: 'strong', label: 'Надёжный' };
+  }
+  return { entropyBits, score, level: 'veryStrong', label: 'Очень надёжный' };
+}
+
+export function simulateVaultEnvelope(entryId: string, title: string, secret: string): string {
+  const nonce = deterministicHexHash(`nonce:${entryId}:${secret}`, 24);
+  const cipher = deterministicHexHash(`xchacha20:${entryId}:${title}:${secret}`, 48);
+  const hmac = deterministicHexHash(`hmac-sha256:${nonce}:${cipher}`, 24);
+  return `AEAD::XChaCha20-Poly1305\nnonce: ${nonce}\naad:   uuid:${entryId}\nct:    ${cipher.slice(0, 24)}:${cipher.slice(24)}\nhmac:  ${hmac}`;
+}
+
 export function formatRub(amount: number): string {
   return `${new Intl.NumberFormat('ru-RU').format(Math.round(amount))} ₽`;
 }

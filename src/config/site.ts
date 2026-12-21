@@ -85,11 +85,10 @@ export const SITE_CONFIG: SiteConfig = {
     },
   ],
   contacts: {
-    // Заполните при желании (если оставить пустым — на сайте работает конструктор брифа с копированием текста)
-    telegram: '', // Например: 'vasily_dev' (без @)
-    phone: '', // Например: '+7 (999) 000-00-00'
-    whatsapp: '', // Например: '79990000000' (только цифры)
-    email: '', // Например: 'hello@example.ru'
+    telegram: 'KVasVlad',
+    phone: '',
+    whatsapp: '',
+    email: 'kirgirabm@gmail.com',
   },
 };
 

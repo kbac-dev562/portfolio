@@ -7,6 +7,7 @@ import {
   Code2,
   Database,
   Layers,
+  Mail,
   MessageSquare,
   Play,
   Send,
@@ -118,6 +119,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
       SITE_CONFIG.contacts.phone ||
       SITE_CONFIG.contacts.email,
   );
+
+  const telegramHref = SITE_CONFIG.contacts.telegram
+    ? `https://t.me/${SITE_CONFIG.contacts.telegram}?text=${encodeURIComponent(generatedBrief)}`
+    : '';
+  const mailtoHref = SITE_CONFIG.contacts.email
+    ? `mailto:${SITE_CONFIG.contacts.email}?subject=${encodeURIComponent(`Заявка с vvkdev.ru: ${briefType}`)}&body=${encodeURIComponent(generatedBrief)}`
+    : '';
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
@@ -435,23 +443,22 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <div className="flex flex-wrap gap-2">
                     {SITE_CONFIG.contacts.telegram && (
                       <a
-                        href={`https://t.me/${SITE_CONFIG.contacts.telegram}?text=${encodeURIComponent(generatedBrief)}`}
+                        href={telegramHref}
                         target="_blank"
                         rel="noreferrer"
-                        className="btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#2481cc] hover:bg-[#1c6eb0] px-3.5 py-2 text-xs font-semibold text-white transition-colors"
                       >
                         <Send className="h-3.5 w-3.5" />
                         Telegram (@{SITE_CONFIG.contacts.telegram})
                       </a>
                     )}
-                    {SITE_CONFIG.contacts.whatsapp && (
+                    {SITE_CONFIG.contacts.email && (
                       <a
-                        href={`https://wa.me/${SITE_CONFIG.contacts.whatsapp}?text=${encodeURIComponent(generatedBrief)}`}
-                        target="_blank"
-                        rel="noreferrer"
+                        href={mailtoHref}
                         className="btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs"
                       >
-                        WhatsApp
+                        <Mail className="h-3.5 w-3.5" />
+                        {SITE_CONFIG.contacts.email}
                       </a>
                     )}
                     {SITE_CONFIG.contacts.phone && (
@@ -543,25 +550,25 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   />
                 </div>
 
-                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5">
-                  <div className="flex items-center justify-between gap-2 mb-2">
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-soft)]">
                       Готовое сообщение
                     </span>
                     <button
                       type="button"
                       onClick={handleCopyBrief}
-                      className="btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs cursor-pointer"
+                      className="btn-secondary inline-flex items-center gap-1.5 px-2.5 py-1 text-xs cursor-pointer"
                     >
                       {copied ? (
                         <>
-                          <Check className="h-3.5 w-3.5" />
+                          <Check className="h-3.5 w-3.5 text-emerald-600" />
                           Скопировано
                         </>
                       ) : (
                         <>
                           <ClipboardCopy className="h-3.5 w-3.5" />
-                          Скопировать текст
+                          Скопировать
                         </>
                       )}
                     </button>
@@ -569,6 +576,29 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed text-[var(--text)]">
                     {generatedBrief}
                   </pre>
+
+                  <div className="flex flex-wrap gap-2 pt-2 border-t border-[var(--border)]">
+                    {telegramHref && (
+                      <a
+                        href={telegramHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex flex-1 min-w-[170px] items-center justify-center gap-2 rounded-xl bg-[#2481cc] hover:bg-[#1c6eb0] px-4 py-2.5 text-xs font-bold text-white transition-colors"
+                      >
+                        <Send className="h-3.5 w-3.5" />
+                        Отправить в Telegram
+                      </a>
+                    )}
+                    {mailtoHref && (
+                      <a
+                        href={mailtoHref}
+                        className="btn-secondary inline-flex flex-1 min-w-[170px] items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold"
+                      >
+                        <Mail className="h-3.5 w-3.5" />
+                        Отправить на почту
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

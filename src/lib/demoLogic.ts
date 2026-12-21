@@ -3,10 +3,22 @@
 export interface SmetaItem {
   id: string;
   category: 'rough' | 'finish' | 'electric' | 'plumbing';
+  room?: 'kitchen' | 'living' | 'bedroom' | 'bath';
   name: string;
   unit: string;
   price: number;
   qty: number;
+}
+
+export function generateCertificateCode(seed: string): string {
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const hex = deterministicHexHash(seed, 16);
+  let code = '';
+  for (let i = 0; i < 8; i++) {
+    const byte = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+    code += alphabet[byte % alphabet.length];
+  }
+  return `${code.slice(0, 4)}-${code.slice(4, 8)}`;
 }
 
 export function calculateSmetaTotals(

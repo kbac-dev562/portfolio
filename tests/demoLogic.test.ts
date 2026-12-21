@@ -8,6 +8,7 @@ import {
   computeForecast,
   deterministicHexHash,
   formatSafetyCode60,
+  generateCertificateCode,
   simulateCipherPayload,
   type PipelineNode,
   type SalonAppointment,
@@ -141,5 +142,8 @@ describe('AppHub & ShifrChat helpers', () => {
 
     const code = formatSafetyCode60('seed-123');
     expect(code.replace(/\s/g, '').length).toBe(60);
+
+    const certCode = generateCertificateCode('Анна Петрова');
+    expect(certCode).toMatch(/^[A-Z2-9]{4}-[A-Z2-9]{4}$/);
   });
 });

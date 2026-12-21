@@ -506,9 +506,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <div className="flex flex-wrap gap-2">
                     {[
                       'Нужна оценка после разбора',
-                      '25 000 – 65 000 ₽',
-                      '65 000 – 140 000 ₽',
-                      'От 140 000 ₽ (сложная система)',
+                      '20 000 – 60 000 ₽',
+                      '60 000 – 120 000 ₽',
+                      'От 120 000 ₽ (сложная система)',
                     ].map((b) => (
                       <button
                         key={b}

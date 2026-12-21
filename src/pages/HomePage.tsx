@@ -397,14 +397,32 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 процесс, предложу архитектуру и назову точные сроки и бюджет.
               </p>
 
-              <div className="mt-6 card-surface rounded-2xl p-5 space-y-3">
+              <div className="mt-6 card-surface rounded-2xl p-5 space-y-3.5">
                 <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-soft)]">
-                  Ориентир по стоимости
+                  Ориентиры по стоимости и срокам
                 </div>
-                <div className="text-2xl font-bold text-[var(--text)] tabular-nums">
-                  {SITE_CONFIG.priceAnchor}
+                <div className="space-y-3">
+                  {SITE_CONFIG.pricingTiers.map((tier) => (
+                    <div
+                      key={tier.title}
+                      className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)]/55 p-3.5"
+                    >
+                      <div className="flex items-baseline justify-between gap-2">
+                        <span className="text-xs font-bold text-[var(--text)]">{tier.title}</span>
+                        <span className="shrink-0 text-sm font-extrabold text-[var(--accent-text)] tabular-nums">
+                          {tier.price}
+                        </span>
+                      </div>
+                      <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+                        <span>{tier.desc}</span>
+                      </div>
+                      <div className="mt-1.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-soft)]">
+                        Срок: {tier.timeline}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                <p className="text-xs leading-relaxed text-[var(--text-muted)] pt-1">
                   {SITE_CONFIG.priceNote}. Возможна поэтапная оплата по результатам каждого стейджа.
                 </p>
               </div>
@@ -488,9 +506,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <div className="flex flex-wrap gap-2">
                     {[
                       'Нужна оценка после разбора',
-                      '15 000 – 40 000 ₽',
-                      '40 000 – 100 000 ₽',
-                      'От 100 000 ₽ (крупная система)',
+                      '25 000 – 65 000 ₽',
+                      '65 000 – 140 000 ₽',
+                      'От 140 000 ₽ (сложная система)',
                     ].map((b) => (
                       <button
                         key={b}

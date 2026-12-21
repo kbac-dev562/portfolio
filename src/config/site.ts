@@ -37,11 +37,19 @@ export interface SiteContacts {
   email: string;
 }
 
+export interface PricingTier {
+  title: string;
+  price: string;
+  timeline: string;
+  desc: string;
+}
+
 export interface SiteConfig {
   ownerName: string;
   roleTitle: string;
   priceAnchor: string;
   priceNote: string;
+  pricingTiers: PricingTier[];
   contacts: SiteContacts;
 }
 
@@ -54,8 +62,28 @@ export interface SiteConfig {
 export const SITE_CONFIG: SiteConfig = {
   ownerName: 'Василий',
   roleTitle: 'Разработка веб-сервисов, CRM и перенос таблиц в веб под ключ',
-  priceAnchor: 'от 15 000 ₽',
+  priceAnchor: 'от 25 000 ₽',
   priceNote: 'Точная оценка и план работ — бесплатно после короткого разбора задачи',
+  pricingTiers: [
+    {
+      title: 'Мини-сервис, калькулятор или Telegram-бот',
+      price: 'от 25 000 ₽',
+      timeline: '3–7 дней',
+      desc: 'Простой расчётный сервис, веб-форма, бот уведомлений или прототип с ТЗ',
+    },
+    {
+      title: 'Перенос Excel / Google Таблиц или CRM под ключ',
+      price: 'от 65 000 ₽',
+      timeline: '1–3 недели',
+      desc: 'База данных, роли доступа, фильтры, онлайн-запись, печать и экспорт в Excel',
+    },
+    {
+      title: 'Сложная система с API, аналитикой и ролями',
+      price: 'от 140 000 ₽',
+      timeline: 'от 3 недель',
+      desc: 'Несколько кабинетов, интеграции с API и оплатами, дашборды, PWA / мобилка',
+    },
+  ],
   contacts: {
     // Заполните при желании (если оставить пустым — на сайте работает конструктор брифа с копированием текста)
     telegram: '', // Например: 'vasily_dev' (без @)

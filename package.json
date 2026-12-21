@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "vite --port 5180",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --port 5180",
+    "preview": "bun run build && wrangler dev",
     "test": "bun test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "deploy": "bun run build && wrangler deploy"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",
@@ -16,12 +17,14 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.1",
     "@tailwindcss/vite": "^4.1.7",
     "@types/react": "^19.1.4",
     "@types/react-dom": "^19.1.4",
     "@vitejs/plugin-react": "^4.5.0",
     "tailwindcss": "^4.1.7",
     "typescript": "^5.8.3",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "wrangler": "^4.176.0"
   }
 }
